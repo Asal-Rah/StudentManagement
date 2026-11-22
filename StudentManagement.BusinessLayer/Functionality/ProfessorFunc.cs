@@ -55,6 +55,33 @@ namespace StudentManagement.BusinessLayer.Functionality
 
         }
 
+        public static bool CheckProfessorExistence(RegisterProfDto dto)
+        {
+            string connection = "Data Source=.;Initial Catalog=StudentManagement;Integrated Security=True;TrustServerCertificate=True";
+            string StudentExistencequery = $"SELECT Id from Professor where nationalcode = {dto.nationalCode}";
+
+            using (SqlConnection con = new SqlConnection(connection))
+            {
+                con.Open();
+                using (SqlCommand cmd = new SqlCommand(StudentExistencequery, con))
+                {
+                    int result = Convert.ToInt32(cmd.ExecuteScalar());
+                    if (result != 0)
+                    {
+
+                        return true;
+                    }
+                    else
+                    {
+                        return false;
+                    }
+                }
+            }
+
+
+
+        }
+
 
 
         public static int FindIdByNationalCode(string nationalCode)

@@ -33,7 +33,7 @@ namespace StudentManagement
 
             string nationalCode = StudentFunc.GetNationalCodeById(_Id);
             List<Student> std = StudentFunc.GetStudents(nationalcode: nationalCode);
-
+            
             string newNationalCode = (UpCodetextBox.Text.Length > 0) ? UpCodetextBox.Text : nationalCode;
             string newFirstName = (UpFirstTextbox.Text.Length > 0) ? UpFirstTextbox.Text : std[0].firstName;
             string newLastName = (UpLasttextBox.Text.Length > 0 ) ? UpLasttextBox.Text : std[0].lastName;
@@ -48,7 +48,29 @@ namespace StudentManagement
                 phoneNumber = newPhoneNumber,
                 nationalCode = newNationalCode
             };
+            if(UpCodetextBox.Text.Length > 0)
+            {
+                if(StudentFunc.CheckStudentExistence(dto))
+                {
+                    MessageBox.Show("A student with this national code already exists!!");
+                    return;
+                }
 
+                string oldPath = Path.GetFullPath(Path.Combine(
+                    AppContext.BaseDirectory, "..", "..", "..", "images",
+                    $"{nationalCode}.jpg"
+                ));
+
+                string newPath = Path.GetFullPath(Path.Combine(
+                    AppContext.BaseDirectory, "..", "..", "..", "images",
+                    $"{UpCodetextBox.Text}.jpg"
+                ));
+
+                if (File.Exists(oldPath))
+                {
+                    File.Move(oldPath, newPath);
+                }
+            }
             bool success = StudentFunc.UpdateStudentInfo(dto,_Id);
             if (success)
             {

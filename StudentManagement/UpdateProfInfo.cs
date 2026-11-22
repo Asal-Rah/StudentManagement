@@ -44,6 +44,28 @@ namespace StudentManagement
                 nationalCode = newNationalCode,
                 card = newCard
             };
+            if (ProfUpCodetextBox.Text.Length > 0)
+            {
+                if (ProfessorFunc.CheckProfessorExistence(dto))
+                {
+                    MessageBox.Show("A Professor with this national code already exists!!");
+                    return;
+                }
+                string oldPath = Path.GetFullPath(Path.Combine(
+                AppContext.BaseDirectory, "..", "..", "..", "images",
+                $"{_nationalcode}.jpg"
+                 ));
+
+                string newPath = Path.GetFullPath(Path.Combine(
+                    AppContext.BaseDirectory, "..", "..", "..", "images",
+                    $"{ProfUpCodetextBox.Text}.jpg"
+                ));
+
+                if (File.Exists(oldPath))
+                {
+                    File.Move(oldPath, newPath);
+                }
+            }
 
             bool success = ProfessorFunc.UpdateProfessorInfo(dto, id);
             if(success)

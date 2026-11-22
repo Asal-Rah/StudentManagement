@@ -190,6 +190,26 @@ namespace StudentManagement
                     age = age
 
                 };
+                if (NationalCodeFilter.Text.Length > 0)
+                {
+                    if (StudentFunc.CheckStudentExistence(dto))
+                    {
+                        MessageBox.Show("A student with this national code already exists!!");
+                        return;
+                    }
+                    string oldPath = Path.GetFullPath(Path.Combine(
+                    AppContext.BaseDirectory, "..", "..", "..", "images",
+                    $"{stdtextboxes[3].ToString()}.jpg"));
+
+                    string newPath = Path.GetFullPath(Path.Combine(
+                    AppContext.BaseDirectory, "..", "..", "..", "images",
+                    $"{NationalCodeFilter.Text}.jpg"));
+
+                    if (File.Exists(oldPath))
+                    {
+                        File.Move(oldPath, newPath);
+                    }
+                }
 
                 bool success = StudentFunc.UpdateStudentInfo(dto, id);
                 if (success)
