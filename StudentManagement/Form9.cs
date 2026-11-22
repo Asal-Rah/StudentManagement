@@ -1,4 +1,5 @@
-﻿using StudentManagement.DataLayer;
+﻿using StudentManagement.BusinessLayer.Functionality;
+using StudentManagement.DataLayer;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -26,7 +27,7 @@ namespace StudentManagement
                 return;
             }
 
-            List<Professor> profs = Form8.GetProfessors(name: firstname, lastname: lastname);
+            List<Professor> profs = ProfessorFunc.GetProfessors(name: firstname, lastname: lastname);
 
             foreach (var prof in profs)
             {
@@ -78,7 +79,7 @@ namespace StudentManagement
                 ProfProfilePicture.Image = selectedImage;
                 ProfProfilePicture.SizeMode = PictureBoxSizeMode.Zoom;
 
-                List<Professor> profs = Form8.GetProfessors(name: ProfProfileFirstNametextBox.Text, lastname: ProfProfileLastNameTextbox.Text);
+                List<Professor> profs = ProfessorFunc.GetProfessors(name: ProfProfileFirstNametextBox.Text, lastname: ProfProfileLastNameTextbox.Text);
 
                 foreach (var prof in profs)
                 {

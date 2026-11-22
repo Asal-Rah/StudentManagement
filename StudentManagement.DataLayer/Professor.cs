@@ -53,8 +53,8 @@ namespace StudentManagement.DataLayer
                 { "9919", "Mellat" }
             };
         public string card { get; set; }
-        public List<Course> TaughtCourses { get; set; }
-        public Professor(string firstName, string lastName, int age, string phoneNumber, string nationalCode, string card, List<Course> taughtCourses) : base(firstName, lastName, age, phoneNumber, nationalCode)
+        //public List<Course> TaughtCourses { get; set; }
+        public Professor(string firstName, string lastName, int age, string phoneNumber, string nationalCode, string card) : base(firstName, lastName, age, phoneNumber, nationalCode)
         {
             if(card.Length < 16)
             {
@@ -67,7 +67,7 @@ namespace StudentManagement.DataLayer
             }
             
             this.card = card;
-            this.TaughtCourses = taughtCourses;
+            //this.TaughtCourses = taughtCourses;
 
         }
     }

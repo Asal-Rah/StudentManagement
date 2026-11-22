@@ -1,5 +1,7 @@
 ﻿using StudentManagement.BusinessLayer.Dtos;
+using StudentManagement.BusinessLayer.Extensions;
 using StudentManagement.BusinessLayer.Functionality;
+using StudentManagement.DataLayer;
 using StudentManagement.DataLayer.Enums;
 using System;
 using System.Collections.Generic;
@@ -24,21 +26,27 @@ namespace StudentManagement
         private void CreateTermButton_Click(object sender, EventArgs e)
         {
             int seasonId = 10;
+            TermSeason season; 
             if (Enum.TryParse<TermSeason>(
                     TermSeasontextBox.Text.Trim(),
                     ignoreCase: true,
-                    out TermSeason season))
+                    out season))
             {
                 seasonId = (int)season;
+                season = season;
             }
+
+            
             CreateTermDto dto = new CreateTermDto
             {
                 TermCode = TermCodeTextbox.Text,
                 Termseason = seasonId,
-                StartDate = TermStarttextBox.Text,
-                EndDate = TermEndtextBox.Text
+                StartDate = TermStarttextBox.Text.ToDateFormat(),
+                EndDate = TermEndtextBox.Text.ToDateFormat()
 
             };
+            StudentManagement.DataLayer.Term term = new StudentManagement.DataLayer.Term(dto.TermCode, DateTime.Parse(dto.StartDate), DateTime.Parse(dto.EndDate), season);
+
 
             bool success = AdminFunc.DefineTerm(dto);
 

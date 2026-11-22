@@ -14,38 +14,38 @@ namespace StudentManagement.BusinessLayer.Functionality
         public static bool DefineTerm(CreateTermDto dto)
         {
             string connection = "Data Source=.;Initial Catalog=StudentManagement;Integrated Security=True;TrustServerCertificate=True";
-            SqlConnection con = new SqlConnection(connection);
             string CheckTermCodeExistence = $"SELECT 1 FROM Term where code = '{dto.TermCode}'";
             string CreateTermquery = $"INSERT INTO Term (code, startdate, enddate, termseason) values ('{dto.TermCode}','{dto.StartDate}','{dto.EndDate}',{dto.Termseason})";
-
-            con.Open();
-            using (SqlCommand cmd = new SqlCommand(CheckTermCodeExistence, con))
+            
+            using (SqlConnection con = new SqlConnection(connection))
             {
-                object? result = cmd.ExecuteScalar();
-                if (result is not null)
+                con.Open();
+                using (SqlCommand cmd = new SqlCommand(CheckTermCodeExistence, con))
                 {
-                    con.Close();
-                    return false;
+                    object? result = cmd.ExecuteScalar();
+                    if (result is not null)
+                    {
+                        return false;
+                    }
+                }
+
+                using (SqlCommand cmd = new SqlCommand(CreateTermquery, con))
+                {
+
+                    try
+                    {
+                        cmd.ExecuteNonQuery();
+                        return true;
+                    }
+                    catch (Exception e)
+                    {
+                        return false;
+                        //throw new Exception("Term could not be created at this moment!!");
+
+                    }
                 }
             }
-
-            using (SqlCommand cmd = new SqlCommand(CreateTermquery, con))
-            {
-
-                try
-                {
-                    cmd.ExecuteNonQuery();
-                    con.Close();
-                    return true;
-                }
-                catch (Exception e)
-                {
-                    con.Close();
-                    return false;
-                    //throw new Exception("Term could not be created at this moment!!");
-
-                }
-            }
+            
 
 
         }
@@ -54,34 +54,34 @@ namespace StudentManagement.BusinessLayer.Functionality
         public static bool AddCourseToTerm(TermCourseDto dto)
         {
             string connection = "Data Source=.;Initial Catalog=StudentManagement;Integrated Security=True;TrustServerCertificate=True";
-            SqlConnection con = new SqlConnection(connection);
             string CheckTermExistence = $"SELECT 1 FROM Term where code = '{dto.TermCode}'";
             string AddCourseTermquery = $"INSERT INTO TermCourses (termcode,courseId) values ('{dto.TermCode}',{dto.CourseId}) ";
-            con.Open();
 
-            using (SqlCommand cmd = new SqlCommand(CheckTermExistence,con))
+            using (SqlConnection con = new SqlConnection(connection))
             {
-                object? result = cmd.ExecuteScalar() ;
-                if (result is null)
-                {
-                    con.Close();
-                    return false;
-                }
-            }
-            using (SqlCommand cmd = new SqlCommand(AddCourseTermquery, con))
-            {
+                con.Open() ;
 
-                try
+                using (SqlCommand cmd = new SqlCommand(CheckTermExistence, con))
                 {
-                    cmd.ExecuteNonQuery();
-                    con.Close();
-                    return true;
+                    object? result = cmd.ExecuteScalar();
+                    if (result is null)
+                    {
+                        return false;
+                    }
                 }
-                catch (Exception e)
+                using (SqlCommand cmd = new SqlCommand(AddCourseTermquery, con))
                 {
-                    con.Close();
-                    return false;
 
+                    try
+                    {
+                        cmd.ExecuteNonQuery();
+                        return true;
+                    }
+                    catch (Exception e)
+                    {
+                        return false;
+
+                    }
                 }
             }
         }

@@ -3,6 +3,7 @@ using StudentManagement.BusinessLayer.Dtos;
 using StudentManagement.BusinessLayer.Functionality;
 using StudentManagement.DataLayer;
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -11,6 +12,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 
 namespace StudentManagement
 {
@@ -22,18 +24,52 @@ namespace StudentManagement
         {
             _Id = Id;
             InitializeComponent();
-            List<Course> courses = GetCourses();
+            ArrayList output  = GetCourses();
+            List<Course> list = (List<Course>)output[0];
+            List<string> termcodes = (List<string>)output[1];
+            
+
             CourseListGrid.AutoGenerateColumns = true;
-            CourseListGrid.DataSource = courses;
+            CourseListGrid.DataSource = list;
+
+            /*var termColumn = new DataGridViewTextBoxColumn
+            {
+                Name = "TermCode",
+                HeaderText = "Term Code",
+                DataPropertyName = "",
+                ReadOnly = true
+            };
+
+            var newlist = termcodes
+            .Select(code => new { TermCode = code })
+            .ToList();
+
+            CourseListGrid.Columns.Add(termColumn);
+
+            for (int i = 0; i < newlist.Count; i++)
+            {
+                CourseListGrid.Rows[i].Cells["TermCode"].Value = newlist[i];
+            }*/
+
+            termcodelistofcourse.AutoGenerateColumns = true;
+            termcodelistofcourse.DataSource = termcodes
+            .Select(code => new { TermCode = code })
+            .ToList();
+
+
+
+
         }
 
 
-        public List<Course> GetCourses()
+        public ArrayList GetCourses()
         {
+            ArrayList output = new ArrayList();
+            List<string> termcodes = new List<string>();
             List<Course> list = new List<Course>();
             string connection = "Data Source=.;Initial Catalog=StudentManagement;Integrated Security=True;TrustServerCertificate=True";
             SqlConnection con = new SqlConnection(connection);
-            string query = @"SELECT * FROM Course
+            string query = @"SELECT c.* , (select top 1 termcode from TermCourses where CourseId = c.Id) as term FROM Course c 
                             where id in (select tc.courseid from TermCourses tc join 
                                          Term t on t.code = tc.termcode 
                                           where t.startdate > @today )";
@@ -72,19 +108,24 @@ namespace StudentManagement
                         professor = ProfessorName,
                         price = reader.GetDecimal(reader.GetOrdinal("price"))
                     };
-
                     list.Add(course);
+                    termcodes.Add(reader.GetString(reader.GetOrdinal("Term")));
+
+
+                
 
 
 
 
-                }
-
-                if(list.Count > 0 )
-                   return list;
+            }
+                
+            if (list.Count > 0 )
+                   output.Add(list);
+                   output.Add(termcodes);
+                   return output;
             
             
-                throw new Exception("No courses are available!!");
+             throw new Exception("No courses are available!!");
             
 
 

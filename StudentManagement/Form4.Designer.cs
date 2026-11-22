@@ -36,6 +36,7 @@
             FirstNameFilterLabel = new Label();
             LastNameFilterLabel = new Label();
             NationalCodeFilterLabel = new Label();
+            UpdateStdInfoButton = new Button();
             ((System.ComponentModel.ISupportInitialize)StudentListGrid).BeginInit();
             SuspendLayout();
             // 
@@ -44,11 +45,13 @@
             StudentListGrid.BackgroundColor = Color.MintCream;
             StudentListGrid.BorderStyle = BorderStyle.Fixed3D;
             StudentListGrid.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            StudentListGrid.Location = new Point(197, 34);
+            StudentListGrid.Location = new Point(217, 34);
             StudentListGrid.Name = "StudentListGrid";
             StudentListGrid.RowHeadersWidth = 51;
-            StudentListGrid.Size = new Size(582, 379);
+            StudentListGrid.Size = new Size(630, 439);
             StudentListGrid.TabIndex = 0;
+            StudentListGrid.CellClick += StudentListGrid_CellClick;
+            StudentListGrid.CellContentClick += StudentListGrid_CellContentClick;
             // 
             // NameFilter
             // 
@@ -116,11 +119,24 @@
             NationalCodeFilterLabel.TabIndex = 14;
             NationalCodeFilterLabel.Text = "National Code";
             // 
+            // UpdateStdInfoButton
+            // 
+            UpdateStdInfoButton.BackColor = Color.Pink;
+            UpdateStdInfoButton.Font = new Font("Lucida Calligraphy", 13.8F);
+            UpdateStdInfoButton.Location = new Point(12, 423);
+            UpdateStdInfoButton.Name = "UpdateStdInfoButton";
+            UpdateStdInfoButton.Size = new Size(168, 50);
+            UpdateStdInfoButton.TabIndex = 15;
+            UpdateStdInfoButton.Text = "Update";
+            UpdateStdInfoButton.UseVisualStyleBackColor = false;
+            UpdateStdInfoButton.Click += UpdateStdInfoButton_Click;
+            // 
             // Form4
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(800, 450);
+            ClientSize = new Size(884, 508);
+            Controls.Add(UpdateStdInfoButton);
             Controls.Add(NationalCodeFilterLabel);
             Controls.Add(LastNameFilterLabel);
             Controls.Add(FirstNameFilterLabel);
@@ -146,5 +162,6 @@
         private Label FirstNameFilterLabel;
         private Label LastNameFilterLabel;
         private Label NationalCodeFilterLabel;
+        private Button UpdateStdInfoButton;
     }
 }

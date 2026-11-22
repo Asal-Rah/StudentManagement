@@ -27,5 +27,18 @@ namespace StudentManagement.BusinessLayer.Extensions
             return phoneNumber;
 
         }
+
+
+        public static string ToDateFormat(this string GivenDate)
+        {
+            if(GivenDate.Contains('/'))
+            {
+                GivenDate = GivenDate.Replace('/', '-');
+
+            }
+
+
+            return GivenDate;
+        }
     }
 }

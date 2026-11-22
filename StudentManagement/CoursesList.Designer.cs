@@ -32,7 +32,9 @@
             CourseTextBox = new TextBox();
             EnrollButton = new Button();
             CourseIdLabel = new Label();
+            termcodelistofcourse = new DataGridView();
             ((System.ComponentModel.ISupportInitialize)CourseListGrid).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)termcodelistofcourse).BeginInit();
             SuspendLayout();
             // 
             // CourseListGrid
@@ -43,7 +45,7 @@
             CourseListGrid.Location = new Point(12, 32);
             CourseListGrid.Name = "CourseListGrid";
             CourseListGrid.RowHeadersWidth = 51;
-            CourseListGrid.Size = new Size(582, 379);
+            CourseListGrid.Size = new Size(470, 379);
             CourseListGrid.TabIndex = 1;
             // 
             // CourseTextBox
@@ -76,11 +78,23 @@
             CourseIdLabel.TabIndex = 22;
             CourseIdLabel.Text = "Course Id";
             // 
+            // termcodelistofcourse
+            // 
+            termcodelistofcourse.BackgroundColor = Color.MintCream;
+            termcodelistofcourse.BorderStyle = BorderStyle.Fixed3D;
+            termcodelistofcourse.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            termcodelistofcourse.Location = new Point(488, 32);
+            termcodelistofcourse.Name = "termcodelistofcourse";
+            termcodelistofcourse.RowHeadersWidth = 51;
+            termcodelistofcourse.Size = new Size(128, 379);
+            termcodelistofcourse.TabIndex = 23;
+            // 
             // CoursesList
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 450);
+            Controls.Add(termcodelistofcourse);
             Controls.Add(CourseIdLabel);
             Controls.Add(EnrollButton);
             Controls.Add(CourseTextBox);
@@ -88,6 +102,7 @@
             Name = "CoursesList";
             Text = "CoursesList";
             ((System.ComponentModel.ISupportInitialize)CourseListGrid).EndInit();
+            ((System.ComponentModel.ISupportInitialize)termcodelistofcourse).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -98,5 +113,6 @@
         private TextBox CourseTextBox;
         private Button EnrollButton;
         private Label CourseIdLabel;
+        private DataGridView termcodelistofcourse;
     }
 }

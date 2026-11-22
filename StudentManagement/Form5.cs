@@ -1,4 +1,5 @@
 ﻿using Newtonsoft.Json;
+using StudentManagement.BusinessLayer.Functionality;
 using StudentManagement.DataLayer;
 using System;
 using System.Collections.Generic;
@@ -28,7 +29,7 @@ namespace StudentManagement
                 return;
             }
 
-            List<Student> students = Form4.GetStudents(name: firstname, lastname: lastname);
+            List<Student> students = StudentFunc.GetStudents(name: firstname, lastname: lastname);
 
             foreach (var std in students)
             {
@@ -81,7 +82,7 @@ namespace StudentManagement
                 ProfilePicture.Image = selectedImage;
                 ProfilePicture.SizeMode = PictureBoxSizeMode.Zoom;
 
-                List<Student> students = Form4.GetStudents(name: ProfileFirstNametextBox.Text, lastname: ProfileLastNametextBox.Text);
+                List<Student> students = StudentFunc.GetStudents(name: ProfileFirstNametextBox.Text, lastname: ProfileLastNametextBox.Text);
 
                 foreach (var std in students)
                 {

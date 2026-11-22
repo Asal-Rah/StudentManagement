@@ -3,10 +3,13 @@ using StudentManagement.BusinessLayer.Dtos;
 using StudentManagement.DataLayer;
 using StudentManagement.DataLayer.Enums;
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Data;
 using System.Data.SqlTypes;
 using System.Linq;
+using System.Runtime.CompilerServices;
+using System.Security.Cryptography.Pkcs;
 using System.Text;
 using System.Text.Json;
 using System.Threading.Tasks;
@@ -63,24 +66,26 @@ namespace StudentManagement.BusinessLayer.Functionality
         public static bool CheckStudentExistence(RegisterStudentDto dto)
         {
             string connection = "Data Source=.;Initial Catalog=StudentManagement;Integrated Security=True;TrustServerCertificate=True";
-            SqlConnection con = new SqlConnection(connection);
-            con.Open();
             string StudentExistencequery = $"SELECT Id from Student where nationalcode = {dto.nationalCode}";
 
-
-            using (SqlCommand cmd = new SqlCommand(StudentExistencequery,con))
+            using (SqlConnection con = new SqlConnection(connection))
             {
-                int result = Convert.ToInt32(cmd.ExecuteScalar());
-                if (result != 0 )
+                con.Open();
+                using (SqlCommand cmd = new SqlCommand(StudentExistencequery, con))
                 {
+                    int result = Convert.ToInt32(cmd.ExecuteScalar());
+                    if (result != 0)
+                    {
 
-                    return true;
-                }
-                else
-                {
-                    return false;
+                        return true;
+                    }
+                    else
+                    {
+                        return false;
+                    }
                 }
             }
+           
 
 
         }
@@ -182,5 +187,106 @@ namespace StudentManagement.BusinessLayer.Functionality
             con.Close();
             return Id;
         }
+
+        public static bool UpdateStudentInfo(RegisterStudentDto dto, int Id)
+        {
+            string connection = "Data Source=.;Initial Catalog=StudentManagement;Integrated Security=True;TrustServerCertificate=True";
+            string Updatequery = $"Update Student set firstName = '{dto.firstName}', lastName = '{dto.lastName}' , nationalCode = '{dto.nationalCode}', phoneNumber = '{dto.phoneNumber}', age = {dto.age} where Id = {Id}";
+            try
+            {
+                using (SqlConnection con = new SqlConnection(connection))
+                {
+                    SqlCommand cmd = new SqlCommand(Updatequery, con);
+                    con.Open();
+                    cmd.ExecuteNonQuery();
+                    return true;
+
+                }
+            }
+            catch (Exception e)
+            {
+                return false;
+
+            }
+
+        }
+
+        public static string GetNationalCodeById(int Id)
+        {
+            string connection = "Data Source=.;Initial Catalog=StudentManagement;Integrated Security=True;TrustServerCertificate=True";
+            SqlConnection con = new SqlConnection(connection);
+            string query = $"SELECT nationalcode FROM Student where Id = {Id}";
+            SqlCommand cmd = new SqlCommand(query, con);
+            con.Open();
+            string nationalcode = cmd.ExecuteScalar().ToString();
+            con.Close();
+            return nationalcode;
+
+        }
+
+
+        public static List<Student> GetStudents(string name = null, string lastname = null, string nationalcode = null)
+        {
+            List<Student> stdlist = new List<Student>();
+            string query = "SELECT * FROM Student";
+            string connection = "Data Source=.;Initial Catalog=StudentManagement;Integrated Security=True;TrustServerCertificate=True";
+            using (SqlConnection con = new SqlConnection(connection))
+            {
+                con.Open();
+                using (SqlCommand cmd = new SqlCommand(query, con))
+                {
+                    SqlDataReader reader = cmd.ExecuteReader();
+                    while(reader.Read())
+                    {
+                            Student std = new Student(
+
+                             reader["firstName"].ToString(),
+                               reader["lastName"].ToString(),
+                                (int)reader["age"],
+                                 reader["phoneNumber"].ToString(),
+                                reader["nationalCode"].ToString()
+
+                            );
+                        
+                            if (name == null & lastname == null & nationalcode == null)
+                            {
+                                stdlist.Add(std);
+                                continue;
+                            }
+                            else if (!String.IsNullOrEmpty(name))
+                            {
+                                if (std.firstName != name)
+                                {
+                                    continue;
+                                }
+                            }
+                            else if (!String.IsNullOrEmpty(lastname))
+                            {
+                                if (std.lastName != lastname)
+                                {
+                                    continue;
+                                }
+                            }
+                            else if (!String.IsNullOrEmpty(nationalcode))
+                            {
+                                if (std.nationalCode != nationalcode)
+                                {
+                                    continue;
+                                }
+                            }
+                            stdlist.Add(std);
+
+
+
+                        
+
+                    }
+                }
+            }
+
+            return stdlist;
+        }
+
+
     }
 }

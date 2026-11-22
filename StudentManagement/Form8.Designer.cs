@@ -34,6 +34,7 @@
             ProfFirstNameFilterLabel = new Label();
             ProfLastNameFilterLabel = new Label();
             ProfFilterButton = new Button();
+            label1 = new Label();
             ((System.ComponentModel.ISupportInitialize)ProfListGrid).BeginInit();
             SuspendLayout();
             // 
@@ -42,16 +43,17 @@
             ProfListGrid.BackgroundColor = Color.MintCream;
             ProfListGrid.BorderStyle = BorderStyle.Fixed3D;
             ProfListGrid.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            ProfListGrid.Location = new Point(206, 33);
+            ProfListGrid.Location = new Point(206, 86);
             ProfListGrid.Name = "ProfListGrid";
             ProfListGrid.RowHeadersWidth = 51;
-            ProfListGrid.Size = new Size(582, 379);
+            ProfListGrid.Size = new Size(582, 336);
             ProfListGrid.TabIndex = 1;
+            ProfListGrid.CellClick += StudentListGrid_CellClick;
             ProfListGrid.CellContentClick += StudentListGrid_CellContentClick;
             // 
             // ProfFirstNameFilter
             // 
-            ProfFirstNameFilter.Location = new Point(12, 101);
+            ProfFirstNameFilter.Location = new Point(12, 159);
             ProfFirstNameFilter.Multiline = true;
             ProfFirstNameFilter.Name = "ProfFirstNameFilter";
             ProfFirstNameFilter.Size = new Size(168, 46);
@@ -59,7 +61,7 @@
             // 
             // ProfLastNameFilter
             // 
-            ProfLastNameFilter.Location = new Point(12, 226);
+            ProfLastNameFilter.Location = new Point(12, 264);
             ProfLastNameFilter.Multiline = true;
             ProfLastNameFilter.Name = "ProfLastNameFilter";
             ProfLastNameFilter.Size = new Size(168, 46);
@@ -69,7 +71,7 @@
             // 
             ProfFirstNameFilterLabel.AutoSize = true;
             ProfFirstNameFilterLabel.Font = new Font("Lucida Calligraphy", 13.8F);
-            ProfFirstNameFilterLabel.Location = new Point(12, 51);
+            ProfFirstNameFilterLabel.Location = new Point(24, 94);
             ProfFirstNameFilterLabel.Name = "ProfFirstNameFilterLabel";
             ProfFirstNameFilterLabel.Size = new Size(156, 29);
             ProfFirstNameFilterLabel.TabIndex = 13;
@@ -79,7 +81,7 @@
             // 
             ProfLastNameFilterLabel.AutoSize = true;
             ProfLastNameFilterLabel.Font = new Font("Lucida Calligraphy", 13.8F);
-            ProfLastNameFilterLabel.Location = new Point(22, 177);
+            ProfLastNameFilterLabel.Location = new Point(24, 220);
             ProfLastNameFilterLabel.Name = "ProfLastNameFilterLabel";
             ProfLastNameFilterLabel.Size = new Size(146, 29);
             ProfLastNameFilterLabel.TabIndex = 14;
@@ -97,11 +99,22 @@
             ProfFilterButton.UseVisualStyleBackColor = false;
             ProfFilterButton.Click += ProfFilterButton_Click;
             // 
+            // label1
+            // 
+            label1.AutoSize = true;
+            label1.Font = new Font("Lucida Calligraphy", 13.8F);
+            label1.Location = new Point(24, 24);
+            label1.Name = "label1";
+            label1.Size = new Size(747, 29);
+            label1.TabIndex = 16;
+            label1.Text = "Click on each Professor to update their personal information";
+            // 
             // Form8
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 450);
+            Controls.Add(label1);
             Controls.Add(ProfFilterButton);
             Controls.Add(ProfLastNameFilterLabel);
             Controls.Add(ProfFirstNameFilterLabel);
@@ -123,5 +136,6 @@
         private Label ProfFirstNameFilterLabel;
         private Label ProfLastNameFilterLabel;
         private Button ProfFilterButton;
+        private Label label1;
     }
 }

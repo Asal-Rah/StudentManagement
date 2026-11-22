@@ -72,8 +72,20 @@ namespace StudentManagement
 
         private void changePasswordToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            ChangePassword cp = new ChangePassword(_type,_username);
+            ChangePassword cp = new ChangePassword(_type, _username);
             cp.ShowDialog();
+        }
+
+        private void updatePersonalInformationToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            UpdatePersonalInfo u = new UpdatePersonalInfo(_Id);
+            u.ShowDialog();
+        }
+
+        private void changeUsernameToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            UpdateUsername uu = new UpdateUsername(id :_Id, type : _type);
+            uu.ShowDialog();
         }
     }
 }

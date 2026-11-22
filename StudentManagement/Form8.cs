@@ -1,4 +1,6 @@
 ﻿using Newtonsoft.Json;
+using StudentManagement.BusinessLayer.Dtos;
+using StudentManagement.BusinessLayer.Functionality;
 using StudentManagement.DataLayer;
 using System;
 using System.Collections.Generic;
@@ -24,7 +26,7 @@ namespace StudentManagement
         {
             List<Professor> Profs = new List<Professor>();
 
-            Profs = GetProfessors();
+            Profs = ProfessorFunc.GetProfessors();
             ProfListGrid.AutoGenerateColumns = true;
             ProfListGrid.DataSource = Profs;
 
@@ -32,7 +34,7 @@ namespace StudentManagement
 
         }
 
-        public static List<Professor> GetProfessors(string name = null, string lastname = null)
+       /* public static List<Professor> GetProfessors(string name = null, string lastname = null)
         {
             string path = Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "files", "Professors.json");
             List<Professor> list = new List<Professor>();
@@ -83,7 +85,7 @@ namespace StudentManagement
 
             }
 
-        }
+        }*/
 
         private void StudentListGrid_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
@@ -93,9 +95,28 @@ namespace StudentManagement
         private void ProfFilterButton_Click(object sender, EventArgs e)
         {
             List<Professor> Profs = new List<Professor>();
-            Profs = GetProfessors(ProfFirstNameFilter.Text, ProfLastNameFilter.Text);
+            Profs = ProfessorFunc.GetProfessors(ProfFirstNameFilter.Text, ProfLastNameFilter.Text);
             ProfListGrid.AutoGenerateColumns = true;
             ProfListGrid.DataSource = Profs;
+
+
+        }
+
+        private void StudentListGrid_CellClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if(e.RowIndex >= 0 )
+            {
+                var row = ProfListGrid.Rows[e.RowIndex];
+
+                string nationalCode = row.Cells["nationalCode"].Value.ToString();
+                MessageBox.Show($"The chosen professor has national code : {nationalCode}");
+
+                UpdateProfInfo prof = new UpdateProfInfo(nationalCode);
+                prof.ShowDialog();
+
+
+
+            }
 
 
         }

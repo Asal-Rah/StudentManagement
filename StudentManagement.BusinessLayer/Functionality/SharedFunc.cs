@@ -2,6 +2,7 @@
 using StudentManagement.DataLayer;
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using System.Text;
 using System.Text.Json;
@@ -17,9 +18,7 @@ namespace StudentManagement.BusinessLayer.Functionality
 
 
             string connection = "Data Source=.;Initial Catalog=StudentManagement;Integrated Security=True;TrustServerCertificate=True";
-            SqlConnection con = new SqlConnection(connection);
 
-            con.Open();
 
 
 
@@ -35,24 +34,28 @@ namespace StudentManagement.BusinessLayer.Functionality
                 "admin" => $"INSERT INTO {tableName}(username,password) values ('{dto.userName}','{dto.password}')"
             };
             string checkUserExistencequery = $"SELECT * FROM {tableName} where username = '{dto.userName}'";
-
-            using (SqlCommand cmd = new SqlCommand(checkUserExistencequery,con))
+            using (SqlConnection con = new SqlConnection(connection))
             {
-                object? result = cmd.ExecuteScalar(); 
-                if (result is not null )
+                con.Open();
+
+                using (SqlCommand cmd = new SqlCommand(checkUserExistencequery, con))
                 {
-                    con.Close();
 
-                    return false;
+                    object? result = cmd.ExecuteScalar();
+                    if (result is not null)
+                    {
+
+                        return false;
+                    }
                 }
-            }
 
-            using (SqlCommand cmd = new SqlCommand(UserCreationquery, con))
-            {
-                cmd.ExecuteNonQuery();
-                con.Close();
+                using (SqlCommand cmd = new SqlCommand(UserCreationquery, con))
+                {
 
-                return true;
+                    cmd.ExecuteNonQuery();
+
+                    return true;
+                }
             }
 
 
@@ -79,27 +82,63 @@ namespace StudentManagement.BusinessLayer.Functionality
                 "admin" => "AdminCredentials"
             };
             string Loginquery = $"SELECT password FROM dbo.{tableName} where username = '{dto.userName}'";
-            using SqlCommand cmd = new SqlCommand(Loginquery, con);
-            con.Open();
-            string? dbPass = Convert.ToString(cmd.ExecuteScalar());
-
-            if (dbPass != null && dbPass.Equals(dto.password))
+            using (SqlCommand cmd = new SqlCommand(Loginquery, con))
             {
-                return true;
+                con.Open();
+                string? dbPass = Convert.ToString(cmd.ExecuteScalar());
+
+                if (dbPass != null && dbPass.Equals(dto.password))
+                {
+                    con.Close();
+                    return true;
+                }
             }
+           
 
 
 
             return false;
         }
 
+        public static bool ChangeUsername(string newUserName, string type,string username = null, int Id = 0)
+        {
+            string connection = "Data Source=.;Initial Catalog=StudentManagement;Integrated Security=True;TrustServerCertificate=True";
+            string tableName = type switch
+            {
+                "student" => "StdCredentials",
+                "admin" => "AdminCredentials"
+            };
+            string checkAvailability = $"Select 1 from {tableName} where username = '{newUserName}'";
 
+            string updatequery = type switch
+            {
+                "student" => $"update {tableName} set username = '{newUserName}' where studentId = {Id}",
+                "admin" => $"update {tableName} set username = '{newUserName}' where username = '{username}' "
+            };
+            
+            using (SqlConnection con = new SqlConnection(connection))
+            {
+                con.Open();
+                using (SqlCommand cmd = new SqlCommand(checkAvailability,con))
+                {
+                    object? result = cmd.ExecuteScalar();
+                    if(result is not null)
+                    {
+                        return false;
+                    }
+                }
+                using (SqlCommand cmd = new SqlCommand(updatequery, con))
+                {
+                    cmd.ExecuteNonQuery();
+                    return true;
+                }
+            }
+
+
+        }
         public static bool ChangePassword (ChangePasswordDto dto, string type)
         {
             string connection = "Data Source=.;Initial Catalog=StudentManagement;Integrated Security=True;TrustServerCertificate=True";
-            SqlConnection con = new SqlConnection(connection);
-
-            con.Open();
 
 
 
@@ -112,32 +151,40 @@ namespace StudentManagement.BusinessLayer.Functionality
 
             string checkOldPassquery = $"select password from {tableName} where username = '{dto.username}'";
             string UpdatePassquery = $"Update {tableName} set password = '{dto.NewPass}' where username = '{dto.username}'";
-            using (SqlCommand cmd = new SqlCommand(checkOldPassquery, con))
+
+            using (SqlConnection con = new SqlConnection(connection))
             {
-                string retreivedPass = Convert.ToString(cmd.ExecuteScalar());
-                if (!dto.OldPass.Equals(retreivedPass))
+                con.Open();
+
+
+
+                using (SqlCommand cmd = new SqlCommand(checkOldPassquery, con))
                 {
-                    con.Close();
-                    return false;
+
+                    string retreivedPass = Convert.ToString(cmd.ExecuteScalar());
+                    if (!dto.OldPass.Equals(retreivedPass))
+                    {
+                        return false;
+                    }
+
                 }
 
+                using (SqlCommand cmd = new SqlCommand(UpdatePassquery, con))
+                {
+
+                    try
+                    {
+
+                        cmd.ExecuteNonQuery();
+                        return true;
+                    }
+                    catch (Exception e)
+                    {
+                        return false;
+
+                    }
+                }
             }
-
-            using (SqlCommand cmd = new SqlCommand(UpdatePassquery,con))
-            {
-                try
-                {
-                    cmd.ExecuteNonQuery();
-                    con.Close();
-                    return true;
-                }
-                catch(Exception e )
-                {
-                    con.Close();
-                    return false;
-
-                }
             }
-        }
     }
 }

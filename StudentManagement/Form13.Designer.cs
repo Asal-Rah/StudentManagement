@@ -33,6 +33,8 @@
             myCoursesToolStripMenuItem = new ToolStripMenuItem();
             accountToolStripMenuItem = new ToolStripMenuItem();
             changePasswordToolStripMenuItem = new ToolStripMenuItem();
+            updatePersonalInformationToolStripMenuItem = new ToolStripMenuItem();
+            changeUsernameToolStripMenuItem = new ToolStripMenuItem();
             menuStrip1.SuspendLayout();
             SuspendLayout();
             // 
@@ -67,7 +69,7 @@
             // accountToolStripMenuItem
             // 
             accountToolStripMenuItem.BackColor = Color.MistyRose;
-            accountToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { changePasswordToolStripMenuItem });
+            accountToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { changePasswordToolStripMenuItem, updatePersonalInformationToolStripMenuItem, changeUsernameToolStripMenuItem });
             accountToolStripMenuItem.Font = new Font("Lucida Calligraphy", 13.8F);
             accountToolStripMenuItem.Name = "accountToolStripMenuItem";
             accountToolStripMenuItem.Size = new Size(130, 33);
@@ -76,9 +78,23 @@
             // changePasswordToolStripMenuItem
             // 
             changePasswordToolStripMenuItem.Name = "changePasswordToolStripMenuItem";
-            changePasswordToolStripMenuItem.Size = new Size(312, 34);
+            changePasswordToolStripMenuItem.Size = new Size(458, 34);
             changePasswordToolStripMenuItem.Text = "Change Password";
             changePasswordToolStripMenuItem.Click += changePasswordToolStripMenuItem_Click;
+            // 
+            // updatePersonalInformationToolStripMenuItem
+            // 
+            updatePersonalInformationToolStripMenuItem.Name = "updatePersonalInformationToolStripMenuItem";
+            updatePersonalInformationToolStripMenuItem.Size = new Size(458, 34);
+            updatePersonalInformationToolStripMenuItem.Text = "Update Personal Information";
+            updatePersonalInformationToolStripMenuItem.Click += updatePersonalInformationToolStripMenuItem_Click;
+            // 
+            // changeUsernameToolStripMenuItem
+            // 
+            changeUsernameToolStripMenuItem.Name = "changeUsernameToolStripMenuItem";
+            changeUsernameToolStripMenuItem.Size = new Size(458, 34);
+            changeUsernameToolStripMenuItem.Text = "Change Username";
+            changeUsernameToolStripMenuItem.Click += changeUsernameToolStripMenuItem_Click;
             // 
             // Form13
             // 
@@ -103,5 +119,7 @@
         private ToolStripMenuItem myCoursesToolStripMenuItem;
         private ToolStripMenuItem accountToolStripMenuItem;
         private ToolStripMenuItem changePasswordToolStripMenuItem;
+        private ToolStripMenuItem updatePersonalInformationToolStripMenuItem;
+        private ToolStripMenuItem changeUsernameToolStripMenuItem;
     }
 }

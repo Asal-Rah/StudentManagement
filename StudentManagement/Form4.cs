@@ -1,4 +1,6 @@
 ﻿using Newtonsoft.Json;
+using StudentManagement.BusinessLayer.Dtos;
+using StudentManagement.BusinessLayer.Functionality;
 using StudentManagement.DataLayer;
 using System;
 using System.Collections;
@@ -20,6 +22,9 @@ namespace StudentManagement
             InitializeComponent();
             listOfStudents();
         }
+
+        int id;
+        ArrayList stdtextboxes = new ArrayList();
 
         public void listOfStudents()
         {
@@ -50,13 +55,13 @@ namespace StudentManagement
             }*/
 
             List<Student> students = new List<Student>();
-            students = GetStudents();
+            students = StudentFunc.GetStudents();
             StudentListGrid.AutoGenerateColumns = true;
             StudentListGrid.DataSource = students;
 
         }
 
-        public static List<Student> GetStudents(string name = null , string lastname = null , string nationalcode = null)
+       /* public static List<Student> GetStudents(string name = null, string lastname = null, string nationalcode = null)
         {
             string path = Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "files", "Students.json");
             List<Student> list = new List<Student>();
@@ -92,17 +97,17 @@ namespace StudentManagement
                         }
                         else if (!String.IsNullOrEmpty(nationalcode))
                         {
-                            if(std.nationalCode != nationalcode)
+                            if (std.nationalCode != nationalcode)
                             {
                                 continue;
                             }
                         }
                         list.Add(std);
-                        
-                        
-                        
+
+
+
                     }
-                    
+
 
                 }
                 return list;
@@ -112,9 +117,9 @@ namespace StudentManagement
                 throw new Exception("No student could be found!!");
 
             }
-            
-        }
-             
+
+        }*/
+
         private void FilterButton_Click(object sender, EventArgs e)
         {
             StudentListGrid.DataSource = null;
@@ -123,12 +128,90 @@ namespace StudentManagement
             string lastName = LastNameFilter.Text;
             string nationalCode = NationalCodeFilter.Text;
             List<Student> students = new List<Student>();
-            students = GetStudents(firstName, lastName, nationalCode);
+            students = StudentFunc.GetStudents(firstName, lastName, nationalCode);
 
             StudentListGrid.AutoGenerateColumns = true;
             StudentListGrid.DataSource = students;
 
 
+        }
+
+        private void StudentListGrid_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+
+            //
+        }
+        private void StudentListGrid_CellClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex >= 0)
+            {
+                stdtextboxes.Clear();
+                var row = StudentListGrid.Rows[e.RowIndex];
+                string nationalCode = row.Cells["nationalCode"].Value.ToString();
+                id = StudentFunc.FindIdByNationalCode(nationalCode);
+                MessageBox.Show($"The student Id is {id}");
+
+
+                stdtextboxes.Add(id);     
+                stdtextboxes.Add(row.Cells["age"].Value);
+                stdtextboxes.Add(row.Cells["phoneNumber"].Value.ToString());
+                stdtextboxes.Add(row.Cells["nationalCode"].Value.ToString());
+                stdtextboxes.Add(row.Cells["firstName"].Value.ToString());
+                stdtextboxes.Add(row.Cells["lastName"].Value.ToString());
+
+                
+                        
+
+
+
+
+            }
+
+
+
+        }
+
+        private void UpdateStdInfoButton_Click(object sender, EventArgs e)
+        {
+            if (id > 0 && stdtextboxes.Count == 6)
+            {
+                string nationalCode = (NationalCodeFilter.Text.Length > 0) ? NationalCodeFilter.Text : stdtextboxes[3].ToString();
+                string firstName = (NameFilter.Text.Length > 0 ) ? NameFilter.Text : stdtextboxes[4].ToString();
+                string lastName =  (LastNameFilter.Text.Length > 0) ? LastNameFilter.Text : stdtextboxes[5].ToString();
+                
+                string phoneNumber = (string)stdtextboxes[2];
+                int age = (int)stdtextboxes[1];
+                RegisterStudentDto dto = new RegisterStudentDto()
+                {
+                    firstName = firstName,
+                    lastName = lastName,
+                    nationalCode = nationalCode,
+                    phoneNumber = phoneNumber,
+                    age = age
+
+                };
+
+                bool success = StudentFunc.UpdateStudentInfo(dto, id);
+                if (success)
+                {
+                    MessageBox.Show("The Student Information was updated successfully!");
+                }
+                else
+                {
+                    MessageBox.Show("The process was abrupted unexpectedly!!");
+                }
+
+                NameFilter.Text = string.Empty;
+                LastNameFilter.Text = string.Empty;
+                NationalCodeFilter.Text = string.Empty;
+            }
+            else
+            {
+                MessageBox.Show("You must first click on the row corresponding to the student you want to update");
+
+            }
+
+            
         }
     }
 }

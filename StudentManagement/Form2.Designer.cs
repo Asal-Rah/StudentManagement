@@ -35,6 +35,7 @@
             studentListToolStripMenuItem = new ToolStripMenuItem();
             adminsToolStripMenuItem = new ToolStripMenuItem();
             addANewAdminToolStripMenuItem = new ToolStripMenuItem();
+            changePasswordToolStripMenuItem = new ToolStripMenuItem();
             professorsToolStripMenuItem = new ToolStripMenuItem();
             profileToolStripMenuItem = new ToolStripMenuItem();
             registerToolStripMenuItem1 = new ToolStripMenuItem();
@@ -42,7 +43,7 @@
             termToolStripMenuItem = new ToolStripMenuItem();
             defineNewTermToolStripMenuItem = new ToolStripMenuItem();
             addCourseToTermsToolStripMenuItem = new ToolStripMenuItem();
-            changePasswordToolStripMenuItem = new ToolStripMenuItem();
+            changeUsernameToolStripMenuItem = new ToolStripMenuItem();
             menuStrip1.SuspendLayout();
             SuspendLayout();
             // 
@@ -89,7 +90,7 @@
             // adminsToolStripMenuItem
             // 
             adminsToolStripMenuItem.BackColor = Color.MistyRose;
-            adminsToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { addANewAdminToolStripMenuItem, changePasswordToolStripMenuItem });
+            adminsToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { addANewAdminToolStripMenuItem, changePasswordToolStripMenuItem, changeUsernameToolStripMenuItem });
             adminsToolStripMenuItem.Font = new Font("Lucida Calligraphy", 13.8F);
             adminsToolStripMenuItem.Name = "adminsToolStripMenuItem";
             adminsToolStripMenuItem.Size = new Size(123, 33);
@@ -101,6 +102,13 @@
             addANewAdminToolStripMenuItem.Size = new Size(320, 34);
             addANewAdminToolStripMenuItem.Text = "Add a new admin";
             addANewAdminToolStripMenuItem.Click += addANewAdminToolStripMenuItem_Click;
+            // 
+            // changePasswordToolStripMenuItem
+            // 
+            changePasswordToolStripMenuItem.Name = "changePasswordToolStripMenuItem";
+            changePasswordToolStripMenuItem.Size = new Size(320, 34);
+            changePasswordToolStripMenuItem.Text = "Change Password";
+            changePasswordToolStripMenuItem.Click += changePasswordToolStripMenuItem_Click;
             // 
             // professorsToolStripMenuItem
             // 
@@ -155,12 +163,12 @@
             addCourseToTermsToolStripMenuItem.Text = "Add Course To Terms";
             addCourseToTermsToolStripMenuItem.Click += addCourseToTermsToolStripMenuItem_Click;
             // 
-            // changePasswordToolStripMenuItem
+            // changeUsernameToolStripMenuItem
             // 
-            changePasswordToolStripMenuItem.Name = "changePasswordToolStripMenuItem";
-            changePasswordToolStripMenuItem.Size = new Size(320, 34);
-            changePasswordToolStripMenuItem.Text = "Change Password";
-            changePasswordToolStripMenuItem.Click += changePasswordToolStripMenuItem_Click;
+            changeUsernameToolStripMenuItem.Name = "changeUsernameToolStripMenuItem";
+            changeUsernameToolStripMenuItem.Size = new Size(320, 34);
+            changeUsernameToolStripMenuItem.Text = "Change Username";
+            changeUsernameToolStripMenuItem.Click += changeUsernameToolStripMenuItem_Click;
             // 
             // Form2
             // 
@@ -194,5 +202,6 @@
         private ToolStripMenuItem defineNewTermToolStripMenuItem;
         private ToolStripMenuItem addCourseToTermsToolStripMenuItem;
         private ToolStripMenuItem changePasswordToolStripMenuItem;
+        private ToolStripMenuItem changeUsernameToolStripMenuItem;
     }
 }
