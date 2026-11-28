@@ -15,20 +15,42 @@ namespace StudentManagement
 {
     public partial class Form5 : Form
     {
-        public Form5()
+
+        
+
+        private int _Id;
+        private bool IsStudent; 
+
+        private List<Student> std = new List<Student>();
+        private List<Student> students = new List<Student>();
+        public Form5( int id = 0 )
         {
             InitializeComponent();
-            showProfile();
+      
+            _Id = id;
+            if(_Id > 0)
+            {
+                string stdCode = StudentFunc.GetNationalCodeById(_Id);
+                std = StudentFunc.GetStudents(nationalcode: stdCode);
+                showProfile(std[0].firstName, std[0].lastName);
+                IsStudent = true;
+
+            }
+            else
+            {
+                showProfile();
+            }
         }
 
         public void showProfile(string firstname = null, string lastname = null)
         {
 
-            if (firstname == null & lastname == null)
+            if (firstname == null && lastname == null)
             {
                 return;
             }
 
+            
             List<Student> students = StudentFunc.GetStudents(name: firstname, lastname: lastname);
 
             foreach (var std in students)
@@ -61,7 +83,12 @@ namespace StudentManagement
 
         private void ProfileButton_Click(object sender, EventArgs e)
         {
-            showProfile(ProfileFirstNametextBox.Text, ProfileLastNametextBox.Text);
+            if (!IsStudent)
+            {
+                showProfile(ProfileFirstNametextBox.Text, ProfileLastNametextBox.Text);
+
+            }
+           // showProfile(ProfileFirstNametextBox.Text, ProfileLastNametextBox.Text);
         }
 
         private void ProfilePictureButton_Click(object sender, EventArgs e)
@@ -81,9 +108,14 @@ namespace StudentManagement
 
                 ProfilePicture.Image = selectedImage;
                 ProfilePicture.SizeMode = PictureBoxSizeMode.Zoom;
-
-                List<Student> students = StudentFunc.GetStudents(name: ProfileFirstNametextBox.Text, lastname: ProfileLastNametextBox.Text);
-
+                if (!IsStudent)
+                {
+                    students = StudentFunc.GetStudents(name: ProfileFirstNametextBox.Text, lastname: ProfileLastNametextBox.Text);
+                }
+                else
+                {
+                    students = std;
+                }
                 foreach (var std in students)
                 {
                     string savePath = Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "images", $"{std.nationalCode}.jpg");

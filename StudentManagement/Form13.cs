@@ -84,8 +84,14 @@ namespace StudentManagement
 
         private void changeUsernameToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            UpdateUsername uu = new UpdateUsername(id :_Id, type : _type);
+            UpdateUsername uu = new UpdateUsername(id: _Id, type: _type);
             uu.ShowDialog();
+        }
+
+        private void profileSettingsToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            Form5 form5_std = new Form5(_Id);
+            form5_std.ShowDialog();
         }
     }
 }

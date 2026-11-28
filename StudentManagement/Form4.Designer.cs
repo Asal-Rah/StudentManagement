@@ -36,7 +36,7 @@
             FirstNameFilterLabel = new Label();
             LastNameFilterLabel = new Label();
             NationalCodeFilterLabel = new Label();
-            UpdateStdInfoButton = new Button();
+            label1 = new Label();
             ((System.ComponentModel.ISupportInitialize)StudentListGrid).BeginInit();
             SuspendLayout();
             // 
@@ -45,17 +45,18 @@
             StudentListGrid.BackgroundColor = Color.MintCream;
             StudentListGrid.BorderStyle = BorderStyle.Fixed3D;
             StudentListGrid.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            StudentListGrid.Location = new Point(217, 34);
+            StudentListGrid.Location = new Point(217, 66);
             StudentListGrid.Name = "StudentListGrid";
             StudentListGrid.RowHeadersWidth = 51;
-            StudentListGrid.Size = new Size(630, 439);
+            StudentListGrid.Size = new Size(630, 407);
             StudentListGrid.TabIndex = 0;
-            StudentListGrid.CellClick += StudentListGrid_CellClick;
             StudentListGrid.CellContentClick += StudentListGrid_CellContentClick;
+            StudentListGrid.CellContentDoubleClick += StudentListGrid_CellClick;
+            StudentListGrid.CellDoubleClick += StudentListGrid_CellClick;
             // 
             // NameFilter
             // 
-            NameFilter.Location = new Point(12, 66);
+            NameFilter.Location = new Point(12, 109);
             NameFilter.Multiline = true;
             NameFilter.Name = "NameFilter";
             NameFilter.Size = new Size(168, 46);
@@ -63,7 +64,7 @@
             // 
             // LastNameFilter
             // 
-            LastNameFilter.Location = new Point(12, 171);
+            LastNameFilter.Location = new Point(12, 219);
             LastNameFilter.Multiline = true;
             LastNameFilter.Name = "LastNameFilter";
             LastNameFilter.Size = new Size(168, 46);
@@ -71,7 +72,7 @@
             // 
             // NationalCodeFilter
             // 
-            NationalCodeFilter.Location = new Point(12, 275);
+            NationalCodeFilter.Location = new Point(12, 324);
             NationalCodeFilter.Multiline = true;
             NationalCodeFilter.Name = "NationalCodeFilter";
             NationalCodeFilter.Size = new Size(168, 46);
@@ -81,7 +82,7 @@
             // 
             FilterButton.BackColor = Color.Pink;
             FilterButton.Font = new Font("Lucida Calligraphy", 13.8F);
-            FilterButton.Location = new Point(12, 354);
+            FilterButton.Location = new Point(12, 395);
             FilterButton.Name = "FilterButton";
             FilterButton.Size = new Size(168, 50);
             FilterButton.TabIndex = 11;
@@ -93,7 +94,7 @@
             // 
             FirstNameFilterLabel.AutoSize = true;
             FirstNameFilterLabel.Font = new Font("Lucida Calligraphy", 13.8F);
-            FirstNameFilterLabel.Location = new Point(12, 34);
+            FirstNameFilterLabel.Location = new Point(12, 66);
             FirstNameFilterLabel.Name = "FirstNameFilterLabel";
             FirstNameFilterLabel.Size = new Size(156, 29);
             FirstNameFilterLabel.TabIndex = 12;
@@ -103,7 +104,7 @@
             // 
             LastNameFilterLabel.AutoSize = true;
             LastNameFilterLabel.Font = new Font("Lucida Calligraphy", 13.8F);
-            LastNameFilterLabel.Location = new Point(12, 130);
+            LastNameFilterLabel.Location = new Point(22, 174);
             LastNameFilterLabel.Name = "LastNameFilterLabel";
             LastNameFilterLabel.Size = new Size(146, 29);
             LastNameFilterLabel.TabIndex = 13;
@@ -113,30 +114,28 @@
             // 
             NationalCodeFilterLabel.AutoSize = true;
             NationalCodeFilterLabel.Font = new Font("Lucida Calligraphy", 13.8F);
-            NationalCodeFilterLabel.Location = new Point(4, 233);
+            NationalCodeFilterLabel.Location = new Point(2, 283);
             NationalCodeFilterLabel.Name = "NationalCodeFilterLabel";
             NationalCodeFilterLabel.Size = new Size(187, 29);
             NationalCodeFilterLabel.TabIndex = 14;
             NationalCodeFilterLabel.Text = "National Code";
             // 
-            // UpdateStdInfoButton
+            // label1
             // 
-            UpdateStdInfoButton.BackColor = Color.Pink;
-            UpdateStdInfoButton.Font = new Font("Lucida Calligraphy", 13.8F);
-            UpdateStdInfoButton.Location = new Point(12, 423);
-            UpdateStdInfoButton.Name = "UpdateStdInfoButton";
-            UpdateStdInfoButton.Size = new Size(168, 50);
-            UpdateStdInfoButton.TabIndex = 15;
-            UpdateStdInfoButton.Text = "Update";
-            UpdateStdInfoButton.UseVisualStyleBackColor = false;
-            UpdateStdInfoButton.Click += UpdateStdInfoButton_Click;
+            label1.AutoSize = true;
+            label1.Font = new Font("Lucida Calligraphy", 13.8F);
+            label1.Location = new Point(57, 21);
+            label1.Name = "label1";
+            label1.Size = new Size(815, 29);
+            label1.TabIndex = 17;
+            label1.Text = "Double click on each student to update their personal information";
             // 
             // Form4
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(884, 508);
-            Controls.Add(UpdateStdInfoButton);
+            Controls.Add(label1);
             Controls.Add(NationalCodeFilterLabel);
             Controls.Add(LastNameFilterLabel);
             Controls.Add(FirstNameFilterLabel);
@@ -162,6 +161,6 @@
         private Label FirstNameFilterLabel;
         private Label LastNameFilterLabel;
         private Label NationalCodeFilterLabel;
-        private Button UpdateStdInfoButton;
+        private Label label1;
     }
 }

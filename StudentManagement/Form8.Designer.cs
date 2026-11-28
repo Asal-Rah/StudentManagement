@@ -105,9 +105,9 @@
             label1.Font = new Font("Lucida Calligraphy", 13.8F);
             label1.Location = new Point(24, 24);
             label1.Name = "label1";
-            label1.Size = new Size(747, 29);
+            label1.Size = new Size(744, 29);
             label1.TabIndex = 16;
-            label1.Text = "Click on each Professor to update their personal information";
+            label1.Text = "Click on each professor to update their personal information";
             // 
             // Form8
             // 

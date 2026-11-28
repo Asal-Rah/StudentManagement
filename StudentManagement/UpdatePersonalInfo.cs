@@ -74,7 +74,7 @@ namespace StudentManagement
             bool success = StudentFunc.UpdateStudentInfo(dto,_Id);
             if (success)
             {
-                MessageBox.Show("Your Information was updated successfully!");
+                MessageBox.Show("The student information was updated successfully!");
             }
             else
             {

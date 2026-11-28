@@ -35,6 +35,7 @@
             changePasswordToolStripMenuItem = new ToolStripMenuItem();
             updatePersonalInformationToolStripMenuItem = new ToolStripMenuItem();
             changeUsernameToolStripMenuItem = new ToolStripMenuItem();
+            profileSettingsToolStripMenuItem = new ToolStripMenuItem();
             menuStrip1.SuspendLayout();
             SuspendLayout();
             // 
@@ -69,7 +70,7 @@
             // accountToolStripMenuItem
             // 
             accountToolStripMenuItem.BackColor = Color.MistyRose;
-            accountToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { changePasswordToolStripMenuItem, updatePersonalInformationToolStripMenuItem, changeUsernameToolStripMenuItem });
+            accountToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { changePasswordToolStripMenuItem, updatePersonalInformationToolStripMenuItem, changeUsernameToolStripMenuItem, profileSettingsToolStripMenuItem });
             accountToolStripMenuItem.Font = new Font("Lucida Calligraphy", 13.8F);
             accountToolStripMenuItem.Name = "accountToolStripMenuItem";
             accountToolStripMenuItem.Size = new Size(130, 33);
@@ -96,6 +97,13 @@
             changeUsernameToolStripMenuItem.Text = "Change Username";
             changeUsernameToolStripMenuItem.Click += changeUsernameToolStripMenuItem_Click;
             // 
+            // profileSettingsToolStripMenuItem
+            // 
+            profileSettingsToolStripMenuItem.Name = "profileSettingsToolStripMenuItem";
+            profileSettingsToolStripMenuItem.Size = new Size(458, 34);
+            profileSettingsToolStripMenuItem.Text = "Profile Settings";
+            profileSettingsToolStripMenuItem.Click += profileSettingsToolStripMenuItem_Click;
+            // 
             // Form13
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
@@ -121,5 +129,6 @@
         private ToolStripMenuItem changePasswordToolStripMenuItem;
         private ToolStripMenuItem updatePersonalInformationToolStripMenuItem;
         private ToolStripMenuItem changeUsernameToolStripMenuItem;
+        private ToolStripMenuItem profileSettingsToolStripMenuItem;
     }
 }

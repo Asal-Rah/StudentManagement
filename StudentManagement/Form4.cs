@@ -139,7 +139,15 @@ namespace StudentManagement
         private void StudentListGrid_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
 
-            //
+            if (e.RowIndex >= 0)
+            {
+                stdtextboxes.Clear();
+                var row = StudentListGrid.Rows[e.RowIndex];
+                string nationalCode = row.Cells["nationalCode"].Value.ToString();
+                id = StudentFunc.FindIdByNationalCode(nationalCode);
+                MessageBox.Show($"The student Id is {id}");
+            }
+
         }
         private void StudentListGrid_CellClick(object sender, DataGridViewCellEventArgs e)
         {
@@ -149,15 +157,17 @@ namespace StudentManagement
                 var row = StudentListGrid.Rows[e.RowIndex];
                 string nationalCode = row.Cells["nationalCode"].Value.ToString();
                 id = StudentFunc.FindIdByNationalCode(nationalCode);
-                MessageBox.Show($"The student Id is {id}");
+
+                UpdatePersonalInfo u = new UpdatePersonalInfo(id);
+                u.ShowDialog();
 
 
-                stdtextboxes.Add(id);     
+                /*stdtextboxes.Add(id);     
                 stdtextboxes.Add(row.Cells["age"].Value);
                 stdtextboxes.Add(row.Cells["phoneNumber"].Value.ToString());
                 stdtextboxes.Add(row.Cells["nationalCode"].Value.ToString());
                 stdtextboxes.Add(row.Cells["firstName"].Value.ToString());
-                stdtextboxes.Add(row.Cells["lastName"].Value.ToString());
+                stdtextboxes.Add(row.Cells["lastName"].Value.ToString());*/
 
                 
                         
@@ -171,6 +181,7 @@ namespace StudentManagement
 
         }
 
+        //this won't be called cause the button was deleted.
         private void UpdateStdInfoButton_Click(object sender, EventArgs e)
         {
             if (id > 0 && stdtextboxes.Count == 6)
